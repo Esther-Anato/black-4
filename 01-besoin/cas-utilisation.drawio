@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="uc" name="Cas d&#39;utilisation">
+    <mxGraphModel dx="2500" dy="1604" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frontiere" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=16;" value="Portail ITSM SLD" vertex="1">
+          <mxGeometry height="1260" width="720" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_traiter" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Traiter un ticket" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_declarer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Déclarer un incident" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_demander" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Demander un service" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_acces" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Demander l&#39;accès&lt;br&gt;à un logiciel" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="418" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_suivre" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Suivre ses tickets" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="528" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_confirmer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Confirmer la résolution" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_valider" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Valider une demande" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="748" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_affecter" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Affecter un ticket&lt;br&gt;à un technicien" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="858" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_tableau" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Consulter le&lt;br&gt;tableau de bord" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="958" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_alerter" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Alerter sur un&lt;br&gt;délai dépassé" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="1068" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cloturer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="Clôturer automatiquement&lt;br&gt;un ticket résolu" vertex="1">
+          <mxGeometry height="64" width="230" x="385" y="1168" as="geometry" />
+        </mxCell>
+        <mxCell id="act_technicien" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;fontStyle=2;" value="Technicien" vertex="1">
+          <mxGeometry height="70" width="30" x="130" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="act_n2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Technicien N2" vertex="1">
+          <mxGeometry height="70" width="30" x="55" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="act_n1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Technicien N1" vertex="1">
+          <mxGeometry height="70" width="30" x="205" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="act_collab" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Collaborateur" vertex="1">
+          <mxGeometry height="70" width="30" x="130" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="act_manager" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Manager" vertex="1">
+          <mxGeometry height="70" width="30" x="130" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="act_support" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Responsable&lt;br&gt;du support" vertex="1">
+          <mxGeometry height="70" width="30" x="130" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="act_dsi" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="DSI" vertex="1">
+          <mxGeometry height="70" width="30" x="130" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="act_mail" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="«système»&lt;br&gt;Messagerie&lt;br&gt;de l&#39;entreprise" vertex="1">
+          <mxGeometry height="70" width="30" x="1115" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="as0" edge="1" parent="1" source="act_technicien" style="endArrow=none;html=1;" target="uc_traiter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as2" edge="1" parent="1" source="act_n1" style="endArrow=none;html=1;" target="uc_declarer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as3" edge="1" parent="1" source="act_n1" style="endArrow=none;html=1;" target="uc_demander">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as4" edge="1" parent="1" source="act_collab" style="endArrow=none;html=1;" target="uc_declarer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as5" edge="1" parent="1" source="act_collab" style="endArrow=none;html=1;" target="uc_demander">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as6" edge="1" parent="1" source="act_collab" style="endArrow=none;html=1;" target="uc_suivre">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as7" edge="1" parent="1" source="act_collab" style="endArrow=none;html=1;" target="uc_confirmer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as8" edge="1" parent="1" source="act_manager" style="endArrow=none;html=1;" target="uc_valider">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as9" edge="1" parent="1" source="act_support" style="endArrow=none;html=1;" target="uc_affecter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as10" edge="1" parent="1" source="act_support" style="endArrow=none;html=1;" target="uc_tableau">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as11" edge="1" parent="1" source="act_support" style="endArrow=none;html=1;" target="uc_alerter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as12" edge="1" parent="1" source="act_dsi" style="endArrow=none;html=1;" target="uc_valider">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as13" edge="1" parent="1" source="act_dsi" style="endArrow=none;html=1;" target="uc_tableau">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as17" edge="1" parent="1" source="act_mail" style="endArrow=none;html=1;" target="uc_valider">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as18" edge="1" parent="1" source="act_mail" style="endArrow=none;html=1;" target="uc_alerter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as19" edge="1" parent="1" source="act_mail" style="endArrow=none;html=1;" target="uc_cloturer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen0" edge="1" parent="1" source="uc_acces" style="endArrow=block;endFill=0;endSize=14;html=1;" target="uc_demander">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen1" edge="1" parent="1" source="act_n1" style="endArrow=block;endFill=0;endSize=14;html=1;" target="act_technicien">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen2" edge="1" parent="1" source="act_n2" style="endArrow=block;endFill=0;endSize=14;html=1;" target="act_technicien">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen3" edge="1" parent="1" source="act_manager" style="endArrow=block;endFill=0;endSize=14;html=1;" target="act_collab">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_ext1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;spacingLeft=6;fontSize=12;fillColor=#FFF9DB;" value="condition : le technicien N1&lt;br&gt;ne parvient pas à résoudre&lt;br&gt;le ticket&amp;nbsp;" vertex="1">
+          <mxGeometry height="66" width="215" x="745" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="note_ext1_lien" edge="1" parent="1" source="note_ext1" style="endArrow=none;dashed=1;html=1;" target="uc_traiter">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20dMljrE2CvRWjuCUtWZ-1" connectable="0" parent="note_ext1_lien" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="&lt;div&gt;extend&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0475" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20dMljrE2CvRWjuCUtWZ-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#EEF4FF;" value="&lt;div&gt;Identifier&amp;nbsp; le demandeur dans l&#39;admin&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="230" x="720" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="20dMljrE2CvRWjuCUtWZ-4" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" value="annuaire" vertex="1">
+          <mxGeometry height="82" width="30" x="1150" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="20dMljrE2CvRWjuCUtWZ-5" edge="1" parent="1" source="20dMljrE2CvRWjuCUtWZ-4" style="endArrow=none;html=1;entryX=0.961;entryY=0.619;entryDx=0;entryDy=0;entryPerimeter=0;" target="20dMljrE2CvRWjuCUtWZ-3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1234" y="468" as="sourcePoint" />
+            <mxPoint x="720" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20dMljrE2CvRWjuCUtWZ-7" edge="1" parent="1" style="endArrow=open;startArrow=none;endFill=0;startFill=0;endSize=8;html=1;verticalAlign=bottom;dashed=1;labelBackgroundColor=none;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="20dMljrE2CvRWjuCUtWZ-3" value="include">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="615" y="240" as="sourcePoint" />
+            <mxPoint x="775" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20dMljrE2CvRWjuCUtWZ-8" edge="1" parent="1" source="uc_demander" style="endArrow=open;startArrow=none;endFill=0;startFill=0;endSize=8;html=1;verticalAlign=bottom;dashed=1;labelBackgroundColor=none;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="20dMljrE2CvRWjuCUtWZ-3" value="include">
+          <mxGeometry relative="1" width="160" x="0.4573" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="390" />
+            </Array>
+            <mxPoint x="850" y="590" as="sourcePoint" />
+            <mxPoint x="1010" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
