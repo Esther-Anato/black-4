@@ -1,0 +1,82 @@
+@startuml Black4 
+
+|Collaborateur|
+start
+:Constater une panne;
+' UC01 A1, RG-09
+if (Portail accessible ?) then (oui)
+  :Déclarer l'incident;
+else (non)
+  :Appeler le support;
+  |Technicien N1|
+  :Enregistrer l'appel pour le collaborateur;
+endif
+
+|Portail|
+:Identifier le demandeur dans l'annuaire;
+:Calculer la priorité;
+' RG-04, UC01 A2
+if (Pièce jointe valide ?) then (oui)
+  :Enregistrer le ticket;
+else (non)
+  :Refuser le fichier;
+  :Enregistrer le ticket sans le fichier;
+endif
+fork
+  :Notifier le demandeur;
+fork again
+  :Notifier l'équipe N1;
+end fork
+
+' RG-08
+if (Ticket pris en charge à temps ?) then (oui)
+else (non)
+  :Alerter le responsable du support;
+  |Responsable du support|
+  :Affecter le ticket à un technicien N1;
+endif
+
+|Technicien N1|
+:Prendre en charge le ticket;
+repeat
+  |Technicien N1|
+  :Diagnostiquer l'incident;
+  ' RG-13
+  if (Imprimante en panne ?) then (oui)
+    :Transmettre l'intervention au prestataire;
+    :Constater la réparation;
+  else (non)
+    ' RG-12
+    if (Le N1 peut résoudre ?) then (oui)
+      :Corriger la panne;
+    else (non)
+      :Rédiger le compte rendu des tests;
+      :Escalader au N2;
+      |Technicien N2|
+      :Corriger la panne;
+    endif
+  endif
+
+  |Portail|
+  :Passer le ticket au statut Résolu;
+  :Notifier le demandeur;
+
+  |Collaborateur|
+  ' RG-14, RG-15, RG-16
+  if (Réponse sous 5 jours ouvrés ?) then (oui)
+    if (Problème résolu ?) then (oui)
+      :Confirmer la résolution;
+    else (non)
+      :Rouvrir le ticket avec un motif;
+    endif
+  else (non)
+    |Portail|
+    :Constater l'expiration du délai;
+  endif
+  |Portail|
+repeat while (Ticket rouvert ?) is (oui) not (non)
+
+:Clôturer le ticket;
+:Notifier le demandeur;
+stop
+@enduml
