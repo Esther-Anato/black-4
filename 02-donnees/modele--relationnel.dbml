@@ -1,0 +1,84 @@
+// Portail ITSM SLD - Modèle relationnel (héritage Ticket / Incident / Demande : table unique "ticket")
+
+Table agence {
+  id integer [pk, increment]
+  nom varchar [not null]
+}
+
+Table equipe {
+  id integer [pk, increment]
+  nom varchar [not null]
+}
+
+Table utilisateur {
+  id integer [pk, increment]
+  email varchar [unique, not null]
+  nom varchar [not null]
+  profil varchar [not null]
+  agence_id integer [not null, ref: > agence.id]
+  manager_id integer [ref: > utilisateur.id]
+  equipe_id integer [ref: > equipe.id]
+}
+
+Table categorie {
+  id integer [pk, increment]
+  libelle varchar [not null]
+}
+
+Table service {
+  id integer [pk, increment]
+  libelle varchar [not null]
+  niveau_validation varchar [not null]
+  categorie_id integer [not null, ref: > categorie.id]
+  equipe_id integer [not null, ref: > equipe.id]
+}
+
+Table logiciel {
+  id integer [pk, increment]
+  nom varchar [not null]
+  payant boolean [not null]
+}
+
+Table ticket {
+  id integer [pk, increment]
+  type varchar [not null]
+  description text [not null]
+  statut varchar [not null]
+  priorite varchar
+  date_creation timestamp [not null]
+  impact varchar
+  bloque boolean
+  demandeur_id integer [not null, ref: > utilisateur.id]
+  technicien_affecte_id integer [ref: > utilisateur.id]
+  service_id integer [not null, ref: > service.id]
+  logiciel_id integer [ref: > logiciel.id]
+}
+
+Table piece_jointe {
+  id integer [pk, increment]
+  nom_fichier varchar [not null]
+  taille_octets integer [not null]
+  ticket_id integer [not null]
+}
+
+Table evenement_ticket {
+  id integer [pk, increment]
+  date_heure timestamp [not null]
+  type varchar [not null]
+  commentaire text
+  ticket_id integer [not null]
+  auteur_id integer [ref: > utilisateur.id]
+}
+
+Table validation {
+  id integer [pk, increment]
+  demande_id integer [not null]
+  validateur_id integer [not null, ref: > utilisateur.id]
+  decision varchar [not null]
+  motif text
+}
+
+// Compositions et classe d'association : suppression en cascade
+Ref: piece_jointe.ticket_id > ticket.id [delete: cascade]
+Ref: evenement_ticket.ticket_id > ticket.id [delete: cascade]
+Ref: validation.demande_id > ticket.id [delete: cascade]
