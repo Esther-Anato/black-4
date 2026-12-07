@@ -1,0 +1,184 @@
+@startuml Black4
+' ===== Énumérations =====
+enum Statut {
+  NOUVEAU
+  EN_ATTENTE_VALIDATION
+  EN_COURS
+  RESOLU
+  CLOS
+  REFUSEE
+}
+enum Priorite {
+  P1
+  P2
+  P3
+  P4
+}
+enum Impact {
+  UNE_PERSONNE
+  PLUSIEURS_PERSONNES
+  AGENCE_ENTIERE
+}
+enum Canal {
+  PORTAIL
+  TELEPHONE
+}
+enum TypeTicket {
+  INCIDENT
+  DEMANDE_SERVICE
+}
+enum NiveauValidation {
+  AUCUNE
+  MANAGER
+  MANAGER_PUIS_DSI
+}
+enum Profil {
+  COLLABORATEUR
+  TECHNICIEN_N1
+  TECHNICIEN_N2
+  RESPONSABLE_SUPPORT
+  DSI
+}
+enum Decision {
+  EN_ATTENTE
+  APPROUVEE
+  REFUSEE
+}
+enum FormatFichier {
+  PNG
+  JPG
+  PDF
+  TXT
+}
+enum TypeEvenement {
+  CREATION
+  CHANGEMENT_STATUT
+  CHANGEMENT_PRIORITE
+  AFFECTATION
+  ESCALADE
+  VALIDATION
+  REOUVERTURE
+  CLOTURE_AUTO
+}
+
+' ===== Classes =====
+abstract class Ticket {
+  - numero : Integer
+  - description : String
+  - statut : Statut
+  - priorite : Priorite
+  - canal : Canal
+  - dateCreation : DateTime
+  - dateResolution : DateTime
+  - dateCloture : DateTime
+  + prendreEnCharge(technicien : Utilisateur)
+  + affecter(technicien : Utilisateur)
+  + modifierPriorite(priorite : Priorite, motif : String)
+  + ajouterPieceJointe(piece : PieceJointe)
+  + escalader(compteRendu : String)
+  + resoudre()
+  + confirmerResolution()
+  + rouvrir(motif : String)
+  + cloturer()
+  + delaiPriseEnChargeDepasse() : Boolean
+}
+
+class Incident {
+  - impact : Impact
+  - bloque : Boolean
+  + calculerPriorite() : Priorite
+}
+
+class Demande {
+  - justification : String
+  + soumettreAValidation()
+  + toutesValidationsObtenues() : Boolean
+}
+
+class Utilisateur {
+  - loginAD : String
+  - nom : String
+  - prenom : String
+  - email : String
+  - profil : Profil
+  + peutValider(demande : Demande) : Boolean
+}
+
+class Agence {
+  - nom : String
+  - ville : String
+}
+
+class Equipe {
+  - nom : String
+}
+
+class Service {
+  - libelle : String
+  - type : TypeTicket
+  - niveauValidation : NiveauValidation
+  + exigeValidation(logiciel : Logiciel) : NiveauValidation
+}
+
+class Categorie {
+  - libelle : String
+}
+
+class Logiciel {
+  - nom : String
+  - payant : Boolean
+}
+
+class PieceJointe {
+  - nomFichier : String
+  - format : FormatFichier
+  - tailleOctets : Integer
+  + estConforme() : Boolean
+}
+
+class Validation {
+  - ordre : Integer
+  - decision : Decision
+  - motif : String
+  - dateDecision : DateTime
+  + approuver()
+  + refuser(motif : String)
+}
+
+class EvenementTicket {
+  - dateHeure : DateTime
+  - type : TypeEvenement
+  - ancienneValeur : String
+  - nouvelleValeur : String
+  - commentaire : String
+}
+
+' ===== Généralisation =====
+Ticket <|-- Incident
+Ticket <|-- Demande
+
+' ===== Compositions (losange côté tout) =====
+Ticket "1" *-- "0..3" PieceJointe
+Ticket "1" *-- "1..*" EvenementTicket
+
+' ===== Agrégation =====
+Equipe "0..1" o-- "0..*" Utilisateur : techniciens
+
+' ===== Associations =====
+Ticket "*" --> "1" Utilisateur : demandeur
+Ticket "*" --> "0..1" Utilisateur : technicienAffecte
+Ticket "*" --> "0..1" Utilisateur : beneficiaire
+Utilisateur "*" --> "0..1" Utilisateur : manager
+Utilisateur "*" --> "0..1" Utilisateur : suppleant
+Utilisateur "*" --> "1" Agence : agence
+EvenementTicket "*" --> "0..1" Utilisateur : auteur
+Ticket "*" --> "1" Service : service
+Ticket "*" --> "1" Equipe : equipeEnCharge
+Service "*" --> "1" Categorie : categorie
+Service "*" --> "1" Equipe : equipePrevue
+Demande "*" --> "0..1" Logiciel : logiciel
+
+' ===== Classe d'association =====
+Demande "*" -- "*" Utilisateur : validateurs
+(Demande, Utilisateur) .. Validation
+@enduml
